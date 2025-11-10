@@ -1,0 +1,41 @@
+﻿@model List<RestaurantManagement.ViewModels.DailyItemStatsVM>
+
+@{
+    ViewData["Title"] = "Daily Item Statistics";
+    Layout = "_AdminLayout"; // أو أي Layout عندك
+}
+
+<div class="container mt-5">
+    <h2 class="text-center text-warning mb-4">📊 Daily Item Statistics</h2>
+
+    @if (Model != null && Model.Any())
+    {
+        <table class="table table-bordered table-striped shadow">
+            <thead class="table-dark text-center">
+                <tr>
+                    <th>Item Name</th>
+                    <th>Orders Today</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody class="text-center">
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.ItemName</td>
+                        <td>@item.DailyOrderCount</td>
+                        <td>@item.Date.ToString("yyyy-MM-dd")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-info text-center">
+            No statistics available for today.
+        </div>
+    }
+</div>
+
+

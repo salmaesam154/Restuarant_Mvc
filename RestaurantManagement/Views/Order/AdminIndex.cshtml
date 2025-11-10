@@ -1,0 +1,184 @@
+﻿@model List<RestaurantManagement.Models.Order>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Orders - Admin";
+}
+
+<!-- Custom CSS -->
+<style>
+    body {
+        background: #f8f9fa;
+    }
+
+    h2 {
+        font-weight: 700;
+        color: #dc3545;
+        text-align: center;
+        margin-bottom: 2rem;
+        position: relative;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+        h2::after {
+            content: "";
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: #dc3545;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+    .orders-table {
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        animation: fadeIn 0.8s ease-in-out;
+    }
+
+    @@keyframes fadeIn {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+
+    table th {
+        background-color: #dc3545;
+        color: white;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    table td {
+        vertical-align: middle;
+        text-align: center;
+    }
+
+    table tbody tr:hover {
+        background-color: #fff3f3;
+        transition: background-color 0.3s;
+    }
+
+    select.form-select {
+        border: 1px solid #dc3545;
+        border-radius: 6px;
+        padding: 4px 8px;
+    }
+
+    .btn-warning {
+        border-radius: 20px;
+        padding: 4px 12px;
+        transition: all 0.3s ease;
+        font-weight: 600;
+    }
+
+        .btn-warning:hover {
+            background-color: #ffca2c;
+            transform: scale(1.05);
+        }
+
+    .status-badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-weight: 600;
+        color: white;
+        text-transform: capitalize;
+    }
+
+    .status-pending {
+        background-color: #ffc107;
+    }
+
+    .status-preparing {
+        background-color: #17a2b8;
+    }
+
+    .status-ready {
+        background-color: #28a745;
+    }
+
+    .status-delivered {
+        background-color: #20c997;
+    }
+
+    .status-canceled {
+        background-color: #dc3545;
+    }
+
+</style>
+
+<div class="container my-5">
+    <h2>All Orders</h2>
+
+    <div class="table-responsive orders-table p-3">
+        <table class="table table-hover table-borderless align-middle">
+            <thead>
+                <tr>
+                    @* <th>Order ID</th> *@
+                    <th>Customer</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                    <th>Date</th>
+                    <th>Address</th>
+
+
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model)
+                {
+                    var statusClass = order.Status.ToLower() switch
+                    {
+                        "pending" => "status-pending",
+                        "preparing" => "status-preparing",
+                        "ready" => "status-ready",
+                        "delivered" => "status-delivered",
+                        "canceled" => "status-canceled",
+                        _ => "status-pending"
+                    };
+                    <tr>
+                        @* <td>@order.Id</td> *@
+                        <td>@order.Customer?.UserName</td>
+                        <td>
+                            <span class="status-badge @statusClass">
+                                @order.Status
+                            </span>
+                        </td>
+                        <td>
+                            <form asp-action="UpdateStatus" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@order.Id" />
+                                <select name="status" class="form-select form-select-sm d-inline w-auto">
+                                    <option value="Pending" selected="@("Pending" == order.Status)">Pending</option>
+                                    <option value="Preparing" selected="@("Preparing" == order.Status)">Preparing</option>
+                                    <option value="Ready" selected="@("Ready" == order.Status)">Ready</option>
+                                    <option value="Delivered" selected="@("Delivered" == order.Status)">Delivered</option>
+                                    <option value="Canceled" selected="@("Canceled" == order.Status)">Canceled</option>
+                                </select>
+                                <button type="submit" class="btn btn-warning btn-sm ms-2">Update</button>
+                            </form>
+                        </td>
+                        <td>
+                            @order.OrderDate
+                        </td>
+                        <td>
+                            @order.DeliveryAddress
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

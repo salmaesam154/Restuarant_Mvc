@@ -1,0 +1,182 @@
+﻿@model List<RestaurantManagement.Models.Cart>
+
+@{
+    ViewData["Title"] = "Confirm Order";
+}
+@{
+    Layout = "_ClientLayout";
+}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Background -->
+<div class="cart-background">
+    <div class="overlay"></div>
+
+    <div class="container py-5 mt-5 position-relative">
+        <h1 class="text-center text-warning fw-bold mb-4 display-5">
+            <i class="fa-solid fa-clipboard-check me-2"></i>Confirm Your Order
+        </h1>
+
+        <form asp-action="Confirm" method="post" class="bg-light p-4 rounded-4 shadow-lg animate__animated animate__fadeInUp">
+            <div class="mb-3">
+                <label class="form-label fw-bold text-danger">
+                    <i class="fa-solid fa-utensils me-2"></i>Order Type
+                </label>
+                <select name="orderType" id="orderType" class="form-select border-danger" required>
+                    <option value="">-- Select Type --</option>
+                    <option value="DineIn">Dine In</option>
+                    <option value="Takeaway">Takeaway</option>
+                    <option value="Delivery">Delivery</option>
+                </select>
+            </div>
+
+            <div class="mb-3" id="deliveryAddressField" style="display:none;">
+                <label class="form-label fw-bold text-danger">
+                    <i class="fa-solid fa-location-dot me-2"></i>Delivery Address
+                </label>
+                <input type="text" name="deliveryAddress" class="form-control border-danger" placeholder="Enter your address">
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle text-center shadow-sm">
+                    <thead class="table-danger">
+                        <tr>
+                            <th><i class="fa-solid fa-bowl-food me-2"></i>Item</th>
+                            <th><i class="fa-solid fa-coins me-2"></i>Price (EGP)</th>
+                            <th><i class="fa-solid fa-sort-numeric-up me-2"></i>Qty</th>
+                            <th><i class="fa-solid fa-money-bill-wave me-2"></i>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white">
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="fw-bold text-danger">@item.MenuItem.Name</td>
+                                <td>@item.MenuItem.Price.ToString("0.00")</td>
+                                <td>@item.Quantity</td>
+                                <td class="fw-semibold text-success">@((item.MenuItem.Price * item.Quantity).ToString("0.00"))</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="text-end mt-4">
+                @if (ViewBag.DiscountAmount != null && Convert.ToDecimal(ViewBag.DiscountAmount) > 0)
+                {
+                    <p class="fw-bold text-danger">
+                        <i class="fa-solid fa-tag me-2"></i>Discount:
+                        <span class="text-dark">@((Convert.ToDecimal(ViewBag.DiscountAmount ?? 0)).ToString("0.00")) EGP</span>
+                    </p>
+                }
+
+                <p class="fw-bold text-danger">
+                    <i class="fa-solid fa-basket-shopping me-2"></i>Subtotal:
+                    <span class="text-dark">@((Convert.ToDecimal(ViewBag.Subtotal ?? 0)).ToString("0.00")) EGP</span>
+                </p>
+
+                <p class="fw-bold text-danger">
+                    <i class="fa-solid fa-percent me-2 text-danger"></i>Tax (8.5%):
+                    <span class="text-dark">@((Convert.ToDecimal(ViewBag.Tax ?? 0)).ToString("0.00")) EGP</span>
+                </p>
+
+                <h4 class="fw-bold text-success">
+                    <i class="fa-solid fa-calculator me-2 text-warning"></i>Total:
+                    <span class="text-warning">@((Convert.ToDecimal(ViewBag.Total ?? 0)).ToString("0.00")) EGP</span>
+                </h4>
+
+            </div>
+
+            <button type="submit" class="btn btn-warning w-100 mt-4 fw-semibold rounded-pill py-2 shadow-lg hover-zoom">
+                <i class="fa-solid fa-paper-plane me-2"></i>Place Order
+            </button>
+        </form>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    <script src="https://kit.fontawesome.com/a2d04a7a4f.js" crossorigin="anonymous"></script>
+    <script>
+        document.getElementById('orderType').addEventListener('change', function () {
+            const addressField = document.getElementById('deliveryAddressField');
+            if (this.value === 'Delivery') {
+                addressField.style.display = 'block';
+            } else {
+                addressField.style.display = 'none';
+            }
+        });
+    </script>
+}
+
+<!-- Custom CSS -->
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        overflow-x: hidden;
+    }
+
+    .cart-background {
+        position: relative;
+        min-height: 100vh;
+        background-image: url('/uploads/premium_photo-1661432769134-758550b8fedb.jpg');
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+
+        .cart-background .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 1;
+        }
+
+        .cart-background > * {
+            position: relative;
+            z-index: 2;
+        }
+
+    table {
+        border-radius: 0.75rem;
+        overflow: hidden;
+    }
+
+    th {
+        background-color: rgba(123, 17, 19, 0.95) !important;
+        color: #FFD700 !important;
+    }
+
+    .btn:hover {
+        transform: scale(1.05);
+        transition: 0.3s;
+        box-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+    }
+
+    tbody tr:hover {
+        background-color: #fff8f0;
+        transition: 0.3s;
+        transform: scale(1.01);
+    }
+
+    h1 {
+        text-shadow: 0 2px 10px rgba(255, 215, 0, 0.6);
+        letter-spacing: 1px;
+    }
+
+    .footer {
+        background-color: rgba(123, 17, 19, 0.95);
+        backdrop-filter: blur(6px);
+    }
+
+    .hover-zoom {
+        transition: transform 0.3s ease;
+    }
+
+        .hover-zoom:hover {
+            transform: scale(1.08);
+        }
+</style>

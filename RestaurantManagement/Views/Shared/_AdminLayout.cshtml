@@ -1,0 +1,50 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<RestaurantManagement.Models.AppUser> SignInManager
+@inject UserManager<RestaurantManagement.Models.AppUser> UserManager
+
+@{
+    var isLoggedIn = SignInManager.IsSignedIn(User);
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Admin Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/Admin/Index">Admin Panel</a>
+
+            <div>
+                <a asp-controller="Category" asp-action="Index" class="btn btn-outline-light me-2">Categories</a>
+                <a asp-controller="Items" asp-action="Index" class="btn btn-outline-light me-2">Menu Items</a>
+                <a asp-controller="Order" asp-action="AdminIndex" class="btn btn-outline-light me-2">Orders</a>
+
+                <!-- تسجيل الدخول والخروج -->
+                @if (isLoggedIn)
+                {
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-warning btn-sm">Logout</button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Register" class="btn btn-success btn-sm me-2">Register</a>
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-sm">Login</a>
+                }
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        @RenderBody()
+    </div>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

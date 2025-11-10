@@ -1,0 +1,187 @@
+﻿@model RestaurantManagement.Models.Order
+
+@{
+    ViewData["Title"] = "Order Details";
+    Layout = "_ClientLayout";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+@if (ViewBag.Message != null)
+{
+    <div class="alert alert-info text-center">
+        @ViewBag.Message
+    </div>
+}
+
+<!-- Background -->
+<div class="cart-background">
+    <div class="overlay"></div>
+
+    <div class="container py-5 mt-5 position-relative animate__animated animate__fadeIn">
+        <h1 class="text-center text-warning fw-bold mb-4 display-5">
+            <i class="fa-solid fa-clipboard-list me-2"></i> Order Details
+        </h1>
+
+        <!-- Items Section -->
+        <div class="bg-light p-4 rounded-4 shadow-lg mb-4 animate__animated animate__fadeInUp">
+            <h5 class="fw-bold text-danger mb-3">
+                <i class="fa-solid fa-burger me-2 text-warning"></i> Items
+            </h5>
+            <hr class="border-warning opacity-75" />
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle text-center shadow-sm">
+                    <thead class="table-danger">
+                        <tr>
+                            <th><i class="fa-solid fa-utensils"></i> Item</th>
+                            <th><i class="fa-solid fa-money-bill-wave"></i> Price (EGP)</th>
+                            <th><i class="fa-solid fa-sort-numeric-up"></i> Quantity</th>
+                            <th><i class="fa-solid fa-coins"></i> Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white">
+                        @foreach (var item in Model.OrderItems)
+                        {
+                            <tr>
+                                <td class="fw-bold text-danger">@item.Item.Name</td>
+                                <td>@item.UnitPrice.ToString("0.00")</td>
+                                <td>@item.Quantity</td>
+                                <td class="fw-semibold text-success">@((item.UnitPrice * item.Quantity).ToString("0.00"))</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Order Info Section -->
+        <div class="bg-light p-4 rounded-4 shadow-lg mb-4 animate__animated animate__fadeInUp">
+            <h5 class="fw-bold text-danger mb-3">
+                <i class="fa-solid fa-circle-info me-2 text-warning"></i> Order Information
+            </h5>
+            <hr class="border-warning opacity-75" />
+            <p><i class="fa-solid fa-hashtag text-warning"></i> <strong>Order ID:</strong> @Model.Id</p>
+            <p><i class="fa-solid fa-calendar-days text-warning"></i> <strong>Date:</strong> @Model.OrderDate.ToString("g")</p>
+            <p>
+                <i class="fa-solid fa-clipboard-check text-warning"></i>
+                <strong>Status:</strong>
+                <span class="badge bg-info text-dark" id="orderStatus">@Model.Status</span>
+            </p>
+
+            <p>
+                <i class="fa-solid fa-truck-fast text-warning"></i>
+                <strong>Order Type:</strong>
+                <span class="text-capitalize fw-semibold text-warning">@Model.OrderType</span>
+            </p>
+
+            <p>
+                <i class="fa-solid fa-sack-dollar text-warning"></i>
+                <strong>Total Price:</strong>
+                <span class="text-success fw-bold">@Model.TotalPrice.ToString("0.00") EGP</span>
+            </p>
+
+            <p>
+                <i class="fa-solid fa-clock text-warning"></i>
+                <strong>Time to prepare:</strong>
+                <span class="text-success fw-bold">@Model.PreparationTime min</span>
+            </p>
+
+            @if (Model.OrderType == "Delivery")
+            {
+                <p><i class="fa-solid fa-map-location-dot text-warning"></i> <strong>Delivery Address:</strong> @Model.DeliveryAddress</p>
+                <p><i class="fa-solid fa-hourglass-half text-warning"></i> <strong>Estimated Delivery Time:</strong> @Model.EstimatedDeliveryTime?.ToString("t")</p>
+            }
+        </div>
+
+        <!-- Buttons -->
+        <div class="text-center mt-4 animate__animated animate__fadeInUp">
+            <a asp-action="Index" class="btn btn-outline-warning rounded-pill px-4 fw-semibold me-2">
+                <i class="fa-solid fa-arrow-left"></i> Back to Orders
+            </a>
+
+            @if (Model.Status != "Ready" && Model.Status != "Delivered" && Model.Status != "Canceled")
+            {
+                <form asp-action="Cancel" asp-route-id="@Model.Id" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-danger rounded-pill px-4 fw-semibold"
+                            onclick="return confirm('Are you sure you want to cancel this order?');">
+                        <i class="fa-solid fa-ban"></i> Cancel Order
+                    </button>
+                </form>
+            }
+        </div>
+
+        <script>
+            var orderId = @Model.Id;
+
+            setInterval(function () {
+                fetch(`/Order/GetStatus?id=${orderId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        document.getElementById('orderStatus').innerText = data.status;
+                    })
+                    .catch(err => console.error('Error fetching status:', err));
+            }, 10000);
+        </script>
+    </div>
+</div>
+
+<!-- Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+<!-- Custom CSS -->
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        overflow-x: hidden;
+    }
+
+    .cart-background {
+        position: relative;
+        min-height: 100vh;
+        background-image: url('/uploads/premium_photo-1661432769134-758550b8fedb.jpg');
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+
+        .cart-background .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 1;
+        }
+
+        .cart-background > * {
+            position: relative;
+            z-index: 2;
+        }
+
+    table {
+        border-radius: 0.75rem;
+        overflow: hidden;
+        transition: 0.3s ease-in-out;
+    }
+
+        table:hover {
+            transform: scale(1.01);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+        }
+
+    th {
+        background-color: rgba(123, 17, 19, 0.95) !important;
+        color: #FFD700 !important;
+    }
+
+    .btn:hover {
+        transform: scale(1.08);
+        transition: 0.3s;
+        box-shadow: 0 0 15px rgba(255, 193, 7, 0.6);
+    }
+
+    .footer {
+        background-color: rgba(123, 17, 19, 0.95);
+        backdrop-filter: blur(6px);
+    }
+</style>

@@ -1,0 +1,282 @@
+﻿@model List<RestaurantManagement.ViewModels.ItemsVM>
+
+@{
+    ViewData["Title"] = "Our Menu";
+    var cartCount = ViewBag.CartCount ?? 0;
+    Layout = "_ClientLayout";
+}
+
+<!-- Success Message -->
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success text-center mt-5" role="alert">
+        <i class="bi bi-check-circle"></i> @TempData["SuccessMessage"]
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger text-center mt-2">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<!-- Full Background -->
+<div class="menu-background">
+    <div class="overlay"></div>
+
+    <!-- Hero Title -->
+    <div class="text-center text-white py-5 mt-5 position-relative">
+        <h1 class="fw-bold display-4">Our Delicious Menu</h1>
+        <p class="lead">Taste the best dishes prepared with love and passion!</p>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="container mb-5 position-relative">
+        <form method="get" asp-action="Index" class="d-flex justify-content-center">
+            <input type="text" name="searchTerm" class="form-control w-50 rounded-pill me-2 shadow-sm border-0"
+                   placeholder="Search for your favorite dish...">
+            <button type="submit" class="btn btn-warning rounded-pill px-4 fw-semibold shadow-sm text-dark">
+                <i class="bi bi-search me-1"></i> Search
+            </button>
+        </form>
+    </div>
+
+    <!-- ====== Categories Bar ====== -->
+    <div class="container position-relative pb-5">
+        <div class="row g-4">
+            <div class="categories-bar d-flex flex-wrap justify-content-center mb-4">
+
+                <!-- زر عرض كل الفئات -->
+                <a asp-action="Index"
+                   class="category-btn m-2 text-decoration-none fw-semibold all-cat">
+                    <i class="bi bi-grid-fill me-1"></i> All Categories
+                </a>
+
+                @if (ViewBag.Categories != null && ((List<RestaurantManagement.ViewModels.CategoryVM>)ViewBag.Categories).Any())
+                {
+                    foreach (var cat in (List<RestaurantManagement.ViewModels.CategoryVM>)ViewBag.Categories)
+                    {
+                        <a asp-action="Index" asp-route-categoryId="@cat.Id"
+                           class="category-btn m-2 text-decoration-none fw-semibold">
+                            <i class="bi bi-egg-fried me-1"></i> @cat.Name
+                        </a>
+                    }
+                }
+            </div>
+
+            <!-- Menu Cards -->
+            <div class="col-md-9">
+                <div class="row g-4 justify-content-center">
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <div class="col-md-6 col-lg-4">
+                                <div class="card menu-card text-center">
+                                    <img src="~/uploads/@item.ImageUrl" class="card-img-top" alt="@item.Name" />
+                                    <div class="card-body">
+                                        <h5 class="card-title text-danger fw-bold">@item.Name</h5>
+                                        <p class="card-text text-muted small">@item.Description</p>
+                                        <h6 class="text-success fw-bold mb-3">@item.Price EGP</h6>
+
+                                        <!-- وقت التحضير -->
+                                        <div class="prep-time d-flex justify-content-center align-items-center mb-3">
+                                            <div class="timer-icon me-2">
+                                                <i class="bi bi-clock-history text-warning"></i>
+                                            </div>
+                                            <span class="fw-semibold text-dark">
+                                                <span class="text-danger">@item.PreparationTime</span> min to prepare
+                                            </span>
+                                        </div>
+
+                                        <!-- حالة التوفر -->
+                                        @if (!item.IsAvailable)
+                                        {
+                                            <span class="badge bg-danger mb-2">Unavailable</span>
+                                            <button class="btn btn-secondary rounded-pill px-3 fw-semibold" disabled>
+                                                <i class="bi bi-cart-plus"></i> Add to Cart
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <a href="@Url.Action("AddToCart", "Cart", new { id = item.id })"
+                                               class="btn btn-outline-danger rounded-pill px-3 fw-semibold">
+                                                <i class="bi bi-cart-plus"></i> Add to Cart
+                                            </a>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-center text-light py-5">
+                            <h4>No items found 😔</h4>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =======================
+        Custom CSS
+======================= -->
+<style>
+    /* ===== General ===== */
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        overflow-x: hidden;
+    }
+
+    /* ===== Background ===== */
+    .menu-background {
+        position: relative;
+        min-height: 100vh;
+        background-image: url('/uploads/premium_photo-1661432769134-758550b8fedb.jpg');
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+
+        .menu-background .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 1;
+        }
+
+        .menu-background > * {
+            position: relative;
+            z-index: 2;
+        }
+
+    /* ===== Menu Cards ===== */
+    .menu-card {
+        background: rgba(255, 255, 255, 0.92);
+        border: none;
+        border-radius: 1rem;
+        backdrop-filter: blur(6px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .menu-card img {
+            border-top-left-radius: 1rem;
+            border-top-right-radius: 1rem;
+            object-fit: cover;
+            height: 220px;
+        }
+
+    /* ===== Prep Time ===== */
+    .prep-time {
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: 50px;
+        padding: 6px 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 6px rgba(123, 17, 19, 0.15);
+        transition: transform 0.3s ease;
+    }
+
+        .prep-time:hover {
+            transform: scale(1.05);
+        }
+
+    .timer-icon i {
+        font-size: 1.2rem;
+        color: #FFD700;
+        animation: spin 6s linear infinite;
+    }
+
+    @@keyframes spin {
+        0%
+
+    {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+
+    }
+
+    .prep-time span {
+        font-size: 0.9rem;
+    }
+
+    /* ===== Categories Bar ===== */
+    .categories-bar {
+        background: rgba(255, 255, 255, 0.85);
+        border-radius: 50px;
+        padding: 10px 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .category-btn {
+        background: #7b1113;
+        color: #fff;
+        padding: 10px 18px;
+        border-radius: 30px;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+    }
+
+        .category-btn:hover {
+            background: #FFD700;
+            color: #7b1113 !important;
+            transform: translateY(-3px);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+
+    /* زر All Categories */
+    .all-cat {
+        background: #FFD700;
+        color: #7b1113 !important;
+        border: 2px solid #7b1113;
+    }
+
+        .all-cat:hover {
+            background: #7b1113;
+            color: #FFD700 !important;
+        }
+
+    /* ===== Buttons & Navbar ===== */
+    .btn:hover {
+        background-color: #fff3b0 !important;
+        color: #7b1113 !important;
+        transform: scale(1.05);
+        transition: 0.3s;
+    }
+
+    .navbar-nav .nav-link:hover {
+        color: #FFD700 !important;
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+        background-color: rgba(123, 17, 19, 0.95);
+        backdrop-filter: blur(6px);
+    }
+
+    .bi-stopwatch {
+        font-size: 1rem;
+        vertical-align: middle;
+    }
+
+    .menu-card .text-muted strong {
+        color: #7b1113;
+    }
+</style>

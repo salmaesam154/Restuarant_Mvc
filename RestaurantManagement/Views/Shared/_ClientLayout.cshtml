@@ -1,0 +1,221 @@
+﻿@* @using Microsoft.AspNetCore.Identity
+@inject SignInManager<RestaurantManagement.Models.AppUser> SignInManager
+@inject UserManager<RestaurantManagement.Models.AppUser> UserManager
+
+@{
+    var cartCount = ViewBag.CartCount ?? 0;
+    var isLoggedIn = SignInManager.IsSignedIn(User);
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Ellin Restaurant</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/RestaurantManagement.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm fixed-top" style="background-color: rgba(123, 17, 19, 0.95); backdrop-filter: blur(6px);">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4" asp-controller="Menue" asp-action="Index" style="color: #FFD700;">
+                🍽️ Ellin Restaurant
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 fw-semibold">
+                    <li class="nav-item"><a class="nav-link text-light" asp-controller="Menue" asp-action="Index">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active text-warning fw-bold" asp-controller="Menue" asp-action="Index">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link text-light" asp-controller="About" asp-action="Index">About</a></li>
+                    <li class="nav-item"><a class="nav-link text-light" asp-controller="Contact" asp-action="Index">Contact</a></li>
+                </ul>
+
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item position-relative me-3">
+                        @if (isLoggedIn)
+                        {
+                            <a class="btn btn-outline-warning rounded-pill px-4 fw-semibold text-light position-relative"
+                               asp-controller="Cart" asp-action="Index">
+                                <i class="bi bi-cart4"></i> Cart
+                                @if (Convert.ToInt32(cartCount) > 0)
+                                {
+                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                        @cartCount
+                                    </span>
+                                }
+                            </a>
+                        }
+                        else
+                        {
+                            <a class="btn btn-outline-warning rounded-pill px-4 fw-semibold text-light position-relative"
+                               asp-controller="Account" asp-action="Login">
+                                <i class="bi bi-cart4"></i> Cart
+                            </a>
+                        }
+                    </li>
+
+                    <li class="nav-item">
+                        @if (isLoggedIn)
+                        {
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                <button type="submit" class="btn rounded-pill px-4 fw-semibold" style="background-color: #FFD700; color: #7b1113;">
+                                    Logout
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a class="btn rounded-pill px-4 fw-semibold"
+                               asp-controller="Account" asp-action="Login"
+                               style="background-color: #FFD700; color: #7b1113;">Login</a>
+                        }
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid p-0 m-0" style="padding-top: 80px;">
+        <!-- عشان Navbar ثابت -->
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer text-center text-light py-3" style="background-color: rgba(123, 17, 19, 0.95); backdrop-filter: blur(6px);">
+        <p class="mb-0">&copy; 2025 Ellin Restaurant. All Rights Reserved.</p>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html> *@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<RestaurantManagement.Models.AppUser> SignInManager
+@inject UserManager<RestaurantManagement.Models.AppUser> UserManager
+
+@{
+    var cartCount = ViewBag.CartCount ?? 0;
+    var isLoggedIn = SignInManager.IsSignedIn(User);
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Ellin Restaurant</title>
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+          integrity="sha512-1ycn6IcaQQ40/MKBW2W4R6d5KxvGp1I+3bZt1C5XwxN1Ktxx3FQ4S9x0A3qDq1UfKxb9N8Bhg4+Yw3nV5lr5Iw=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm fixed-top" style="background-color: rgba(123, 17, 19, 0.95); backdrop-filter: blur(6px);">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4" asp-controller="Menue" asp-action="Index" style="color: #FFD700;">
+                🍽️ Ellin Restaurant
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 fw-semibold">
+                    <li class="nav-item"><a class="nav-link text-light" asp-controller="Menue" asp-action="Index">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active text-warning fw-bold" asp-controller="Menue" asp-action="Index">Menu</a></li>
+                </ul>
+
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item position-relative me-3">
+                        @if (isLoggedIn)
+                        {
+                            <a class="btn btn-outline-warning rounded-pill px-4 fw-semibold text-light position-relative"
+                               asp-controller="Cart" asp-action="Index">
+                                <i class="bi bi-cart4"></i> Cart
+                                @if (Convert.ToInt32(cartCount) > 0)
+                                {
+                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                        @cartCount
+                                    </span>
+                                }
+                            </a>
+                        }
+                        else
+                        {
+                            <a class="btn btn-outline-warning rounded-pill px-4 fw-semibold text-light position-relative"
+                               asp-controller="Account" asp-action="Login">
+                                <i class="bi bi-cart4"></i> Cart
+                            </a>
+                        }
+                    </li>
+
+                    @* جديد: My Orders *@
+                    @if (isLoggedIn)
+                    {
+                        <li class="nav-item me-3">
+                            <a class="btn btn-outline-info rounded-pill px-4 fw-semibold text-light"
+                               asp-controller="Order" asp-action="Index">
+                                <i class="bi bi-receipt"></i> My Orders
+                            </a>
+                        </li>
+                    }
+
+                    <li class="nav-item">
+                        @if (isLoggedIn)
+                        {
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                <button type="submit" class="btn rounded-pill px-4 fw-semibold" style="background-color: #FFD700; color: #7b1113;">
+                                    Logout
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a class="btn rounded-pill px-4 fw-semibold"
+                               asp-controller="Account" asp-action="Login"
+                               style="background-color: #FFD700; color: #7b1113;">Login</a>
+                        }
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid p-0" style="padding-top: 80px;">
+        <!-- مهم جداً: لازم RenderBody عشان Views تظهر هنا -->
+        @RenderBody()
+    </div>
+
+    <footer class="footer text-center text-light py-3" style="background-color: rgba(123, 17, 19, 0.95); backdrop-filter: blur(6px);">
+        <p class="mb-0">&copy; 2025 Ellin Restaurant. All Rights Reserved.</p>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+
+

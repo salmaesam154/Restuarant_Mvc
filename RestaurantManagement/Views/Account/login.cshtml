@@ -1,0 +1,99 @@
+﻿@model RestaurantManagement.ViewModels.LoginVM
+@{
+    ViewData["Title"] = "Login";
+}
+
+<section class="vh-100 d-flex align-items-center justify-content-center bg-dark text-light"
+         style="background-image:url('/images/restaurant-bg.jpg'); background-size:cover; background-position:center; width:100vw; margin:0;">
+
+    <div class="login-card bg-dark bg-opacity-75 p-5 rounded-4 shadow-lg">
+        <h2 class="text-center text-warning fw-bold mb-4">Welcome Back</h2>
+        <p class="text-center text-light-50 mb-4">Sign in to enjoy your favorite dishes 🍽️</p>
+
+        <form asp-action="Login" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger text-center mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="UserName" class="form-label fw-semibold">Username</label>
+                <input asp-for="UserName" class="form-control rounded-pill input-style" placeholder="Enter your username" />
+                <span asp-validation-for="UserName" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label fw-semibold">Password</label>
+                <input asp-for="Password" type="password" class="form-control rounded-pill input-style" placeholder="Enter your password" />
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+
+            <div class="form-check mb-3">
+                <input asp-for="RememberMe" class="form-check-input" />
+                <label asp-for="RememberMe" class="form-check-label">Remember me</label>
+            </div>
+
+            <button type="submit" class="btn btn-warning w-100 rounded-pill fw-bold btn-glow">Login</button>
+
+            <div class="text-center mt-3">
+                <span class="text-light">Don't have an account?</span>
+                <a asp-action="Register" class="text-warning fw-semibold text-decoration-none">Register</a>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+    }
+
+    .login-card {
+        width: 420px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    .input-style {
+        background-color: rgba(255, 255, 255, 0.9);
+        border: none;
+        transition: 0.3s;
+    }
+
+        .input-style:focus {
+            background-color: white;
+            box-shadow: 0 0 10px rgba(255, 193, 7, 0.6);
+        }
+
+    .btn-glow {
+        background: linear-gradient(90deg, #ffc107, #ff9800);
+        border: none;
+        transition: 0.3s;
+    }
+
+        .btn-glow:hover {
+            box-shadow: 0 0 15px rgba(255, 193, 7, 0.8);
+            transform: translateY(-2px);
+        }
+
+    @@keyframes fadeIn {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+</style>
